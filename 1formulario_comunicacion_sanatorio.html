@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Piezas de Comunicación – Sanatorio Santa Fe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #1a2e4a;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-mid: #93c5fd;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --border: #e2e8f0;
+    --border-focus: #2563eb;
+    --bg: #f8fafd;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --label: #334155;
+    --section-bg: #f1f5f9;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.1);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.3);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #93c5fd;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .form-card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header {
+    background: var(--section-bg);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-number {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--label);
+  }
+
+  .section-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--label);
+  }
+
+  label .req {
+    color: #ef4444;
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background: white;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #a1acbb;
+    font-size: 13.5px;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+  }
+
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    font-size: 13.5px;
+    color: var(--label);
+    user-select: none;
+  }
+
+  .checkbox-item:hover {
+    border-color: var(--accent-mid);
+    background: var(--accent-light);
+  }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .checkbox-item.checked {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--label);
+    user-select: none;
+    transition: all 0.12s;
+  }
+
+  .radio-item:hover {
+    border-color: var(--accent-mid);
+    background: var(--accent-light);
+  }
+
+  .radio-item input[type="radio"] {
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .radio-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .submit-area {
+    text-align: center;
+    padding: 1rem 0 0;
+  }
+
+  .btn-submit {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 40px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-submit:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .success-banner {
+    display: none;
+    background: var(--success-bg);
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  .success-banner.show { display: block; }
+
+  .success-banner .check {
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .success-banner h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #15803d;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  .success-banner p {
+    font-size: 13.5px;
+    color: #166534;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+    .hero { padding: 2rem 1.25rem 2.5rem; }
+    .section-body { padding: 1.2rem; }
+    .checkbox-group { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Equipo de Comunicación</div>
+  <h1>Solicitud de piezas<br><em>de comunicación</em></h1>
+  <p>Completá este formulario para solicitar flyers, videos, historias, placas, cobertura de eventos u otras piezas institucionales.</p>
+</div>
+
+<div class="container">
+
+  <form id="mainForm" novalidate>
+
+    <!-- Sección 1 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <span class="section-title">Datos del solicitante</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label for="nombre">Nombre y apellido <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: María González" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="servicio">Servicio / Área <span class="req">*</span></label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Seleccioná...</option>
+              <option>Administración</option>
+              <option>Cardiología</option>
+              <option>Cirugía</option>
+              <option>Clínica Médica</option>
+              <option>Dirección</option>
+              <option>Enfermería</option>
+              <option>Farmacia</option>
+              <option>Guardia</option>
+              <option>Kinesiología</option>
+              <option>Laboratorio</option>
+              <option>Maternidad</option>
+              <option>Nutrición</option>
+              <option>Oncología</option>
+              <option>Pediatría</option>
+              <option>Recursos Humanos</option>
+              <option>Terapia Intensiva</option>
+              <option>Traumatología</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cargo">Cargo <span class="req">*</span></label>
+            <input type="text" id="cargo" name="cargo" placeholder="Ej: Jefe de servicio">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="telefono">Teléfono interno / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 0342 4xxxxxx">
+          </div>
+          <div class="field">
+            <label for="email">Mail de contacto <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="usuario@sanatorio.com" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 2 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <span class="section-title">Información del pedido</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>¿Qué tipo de pieza necesitás? <span class="req">*</span></label>
+          <div class="checkbox-group" id="tipoPiezaGroup">
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Flyer"> Flyer</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Historia Instagram"> Historia Instagram</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Posteo Feed"> Posteo Feed</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Video"> Video</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Reel"> Reel</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Cobertura"> Cobertura</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Mailing"> Mailing</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Cartelería"> Cartelería</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Presentación"> Presentación</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Otro"> Otro</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="objetivo">Objetivo del pedido <span class="req">*</span></label>
+          <textarea id="objetivo" name="objetivo" placeholder="¿Qué querés comunicar? ¿A quién va dirigido?" required></textarea>
+        </div>
+        <div class="field">
+          <label for="texto_pieza">Texto que debe llevar la pieza</label>
+          <textarea id="texto_pieza" name="texto_pieza" placeholder="Título, cuerpo del texto, hashtags, llamados a la acción, etc." style="min-height: 110px;"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fecha_evento">Fecha del evento o publicación</label>
+            <input type="date" id="fecha_evento" name="fecha_evento">
+          </div>
+          <div class="field">
+            <label for="fecha_entrega">¿Para cuándo lo necesitás terminado? <span class="req">*</span></label>
+            <input type="date" id="fecha_entrega" name="fecha_entrega" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 3 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <span class="section-title">Contenido visual</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>¿Hay fotos o videos disponibles? <span class="req">*</span></label>
+          <div class="radio-group" id="materialGroup">
+            <label class="radio-item"><input type="radio" name="material_disponible" value="Sí"> Sí, tengo material</label>
+            <label class="radio-item"><input type="radio" name="material_disponible" value="No"> No tengo material</label>
+            <label class="radio-item"><input type="radio" name="material_disponible" value="Hay que producirlos"> Hay que producirlos</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="linea_estetica">¿Debe seguir alguna línea estética o campaña previa?</label>
+          <textarea id="linea_estetica" name="linea_estetica" placeholder="Describí colores, estilo, referencia a una campaña anterior, etc." style="min-height: 75px;"></textarea>
+        </div>
+        <div class="field">
+          <label>¿Dónde se va a publicar? <span class="req">*</span></label>
+          <div class="checkbox-group" id="publicacionGroup">
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Instagram"> Instagram</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Historias"> Historias</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Facebook"> Facebook</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Pantallas internas"> Pantallas internas</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="WhatsApp"> WhatsApp</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Mailing"> Mailing</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Impresión"> Impresión</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Otro"> Otro</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 4 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <span class="section-title">Aprobación</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label for="aprobador">Responsable que aprueba el contenido <span class="req">*</span></label>
+          <input type="text" id="aprobador" name="aprobador" placeholder="Nombre completo del responsable" required>
+        </div>
+        <div class="field">
+          <label for="observaciones">Observaciones adicionales</label>
+          <textarea id="observaciones" name="observaciones" placeholder="Cualquier detalle extra que el equipo de comunicación deba saber." style="min-height: 80px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="btn-submit">Enviar solicitud →</button>
+    </div>
+
+  </form>
+
+  <div class="success-banner" id="successBanner">
+    <div class="check">✓</div>
+    <h3>¡Solicitud enviada correctamente!</h3>
+    <p>El equipo de comunicación se pondrá en contacto en caso de necesitar información adicional.</p>
+  </div>
+
+  <p class="footer-note">
+    Las solicitudes se envían a <strong>ar.news1715@gmail.com</strong><br>
+    Sanatorio Santa Fe · Equipo de Comunicación Institucional
+  </p>
+
+</div>
+
+<script>
+  emailjs.init('Faw5jWITpz7U_3nyu');
+
+  document.querySelectorAll('.checkbox-item').forEach(item => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', () => {
+      item.classList.toggle('checked', cb.checked);
+    });
+  });
+
+  document.querySelectorAll('.radio-item').forEach(item => {
+    const rb = item.querySelector('input[type="radio"]');
+    rb.addEventListener('change', () => {
+      document.querySelectorAll('input[name="' + rb.name + '"]').forEach(r => {
+        r.closest('.radio-item').classList.toggle('selected', r.checked);
+      });
+    });
+  });
+
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombre        = document.getElementById('nombre').value.trim();
+    const email         = document.getElementById('email').value.trim();
+    const cargo         = document.getElementById('cargo').value.trim();
+    const servicio      = document.getElementById('servicio').value;
+    const objetivo      = document.getElementById('objetivo').value.trim();
+    const fecha_entrega = document.getElementById('fecha_entrega').value;
+    const aprobador     = document.getElementById('aprobador').value.trim();
+
+    if (!nombre || !email || !cargo || !servicio || !objetivo || !fecha_entrega || !aprobador) {
+      alert('Por favor completa todos los campos obligatorios (*).');
+      return;
+    }
+
+    const tiposPieza    = [...document.querySelectorAll('input[name="tipo_pieza"]:checked')].map(c => c.value).join(', ') || 'No especificado';
+    const publicaciones = [...document.querySelectorAll('input[name="publicacion"]:checked')].map(c => c.value).join(', ') || 'No especificado';
+    const materialCheck = document.querySelector('input[name="material_disponible"]:checked');
+    const materialDisp  = materialCheck ? materialCheck.value : 'No especificado';
+    const textoPieza    = document.getElementById('texto_pieza').value.trim() || 'No especificado';
+    const fechaEvento   = document.getElementById('fecha_evento').value || 'No especificado';
+    const lineaEstetica = document.getElementById('linea_estetica').value.trim() || 'No especificado';
+    const observaciones = document.getElementById('observaciones').value.trim() || 'No especificado';
+    const telefono      = document.getElementById('telefono').value.trim() || 'No especificado';
+
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    emailjs.send('servicio_uci1ub4', 'template_fhw3k4k', {
+      nombre:              nombre,
+      email:               email,
+      cargo:               cargo,
+      servicio:            servicio,
+      telefono:            telefono,
+      tipo_pieza:          tiposPieza,
+      objetivo:            objetivo,
+      texto_pieza:         textoPieza,
+      fecha_evento:        fechaEvento,
+      fecha_entrega:       fecha_entrega,
+      material_disponible: materialDisp,
+      linea_estetica:      lineaEstetica,
+      publicacion:         publicaciones,
+      aprobador:           aprobador,
+      observaciones:       observaciones
+    }).then(function() {
+      document.getElementById('mainForm').style.opacity = '0.4';
+      document.getElementById('mainForm').style.pointerEvents = 'none';
+      document.getElementById('successBanner').classList.add('show');
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }).catch(function(error) {
+      console.error('Error EmailJS:', error);
+      btn.textContent = 'Enviar solicitud';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      alert('Hubo un error al enviar. Por favor intenta de nuevo.');
+    });
+  });
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #1a2e4a;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-mid: #93c5fd;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --border: #e2e8f0;
+    --border-focus: #2563eb;
+    --bg: #f8fafd;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --label: #334155;
+    --section-bg: #f1f5f9;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.1);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.3);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #93c5fd;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .form-card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header {
+    background: var(--section-bg);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-number {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--label);
+  }
+
+  .section-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--label);
+  }
+
+  label .req {
+    color: #ef4444;
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background: white;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #a1acbb;
+    font-size: 13.5px;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+  }
+
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    font-size: 13.5px;
+    color: var(--label);
+    user-select: none;
+  }
+
+  .checkbox-item:hover {
+    border-color: var(--accent-mid);
+    background: var(--accent-light);
+  }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .checkbox-item.checked {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--label);
+    user-select: none;
+    transition: all 0.12s;
+  }
+
+  .radio-item:hover {
+    border-color: var(--accent-mid);
+    background: var(--accent-light);
+  }
+
+  .radio-item input[type="radio"] {
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .radio-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .submit-area {
+    text-align: center;
+    padding: 1rem 0 0;
+  }
+
+  .btn-submit {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 40px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-submit:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .success-banner {
+    display: none;
+    background: var(--success-bg);
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  .success-banner.show { display: block; }
+
+  .success-banner .check {
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .success-banner h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #15803d;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  .success-banner p {
+    font-size: 13.5px;
+    color: #166534;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+    .hero { padding: 2rem 1.25rem 2.5rem; }
+    .section-body { padding: 1.2rem; }
+    .checkbox-group { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Equipo de Comunicación</div>
+  <h1>Solicitud de piezas<br><em>de comunicación</em></h1>
+  <p>Completá este formulario para solicitar flyers, videos, historias, placas, cobertura de eventos u otras piezas institucionales.</p>
+</div>
+
+<div class="container">
+
+  <form id="mainForm" novalidate>
+
+    <!-- Sección 1 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <span class="section-title">Datos del solicitante</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label for="nombre">Nombre y apellido <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: María González" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="servicio">Servicio / Área <span class="req">*</span></label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Seleccioná...</option>
+              <option>Administración</option>
+              <option>Cardiología</option>
+              <option>Cirugía</option>
+              <option>Clínica Médica</option>
+              <option>Dirección</option>
+              <option>Enfermería</option>
+              <option>Farmacia</option>
+              <option>Guardia</option>
+              <option>Kinesiología</option>
+              <option>Laboratorio</option>
+              <option>Maternidad</option>
+              <option>Nutrición</option>
+              <option>Oncología</option>
+              <option>Pediatría</option>
+              <option>Recursos Humanos</option>
+              <option>Terapia Intensiva</option>
+              <option>Traumatología</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cargo">Cargo <span class="req">*</span></label>
+            <input type="text" id="cargo" name="cargo" placeholder="Ej: Jefe de servicio">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="telefono">Teléfono interno / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 0342 4xxxxxx">
+          </div>
+          <div class="field">
+            <label for="email">Mail de contacto <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="usuario@sanatorio.com" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 2 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <span class="section-title">Información del pedido</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>¿Qué tipo de pieza necesitás? <span class="req">*</span></label>
+          <div class="checkbox-group" id="tipoPiezaGroup">
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Flyer"> Flyer</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Historia Instagram"> Historia Instagram</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Posteo Feed"> Posteo Feed</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Video"> Video</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Reel"> Reel</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Cobertura"> Cobertura</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Mailing"> Mailing</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Cartelería"> Cartelería</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Presentación"> Presentación</label>
+            <label class="checkbox-item"><input type="checkbox" name="tipo_pieza" value="Otro"> Otro</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="objetivo">Objetivo del pedido <span class="req">*</span></label>
+          <textarea id="objetivo" name="objetivo" placeholder="¿Qué querés comunicar? ¿A quién va dirigido?" required></textarea>
+        </div>
+        <div class="field">
+          <label for="texto_pieza">Texto que debe llevar la pieza</label>
+          <textarea id="texto_pieza" name="texto_pieza" placeholder="Título, cuerpo del texto, hashtags, llamados a la acción, etc." style="min-height: 110px;"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fecha_evento">Fecha del evento o publicación</label>
+            <input type="date" id="fecha_evento" name="fecha_evento">
+          </div>
+          <div class="field">
+            <label for="fecha_entrega">¿Para cuándo lo necesitás terminado? <span class="req">*</span></label>
+            <input type="date" id="fecha_entrega" name="fecha_entrega" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 3 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <span class="section-title">Contenido visual</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>¿Hay fotos o videos disponibles? <span class="req">*</span></label>
+          <div class="radio-group" id="materialGroup">
+            <label class="radio-item"><input type="radio" name="material_disponible" value="Sí"> Sí, tengo material</label>
+            <label class="radio-item"><input type="radio" name="material_disponible" value="No"> No tengo material</label>
+            <label class="radio-item"><input type="radio" name="material_disponible" value="Hay que producirlos"> Hay que producirlos</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="linea_estetica">¿Debe seguir alguna línea estética o campaña previa?</label>
+          <textarea id="linea_estetica" name="linea_estetica" placeholder="Describí colores, estilo, referencia a una campaña anterior, etc." style="min-height: 75px;"></textarea>
+        </div>
+        <div class="field">
+          <label>¿Dónde se va a publicar? <span class="req">*</span></label>
+          <div class="checkbox-group" id="publicacionGroup">
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Instagram"> Instagram</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Historias"> Historias</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Facebook"> Facebook</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Pantallas internas"> Pantallas internas</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="WhatsApp"> WhatsApp</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Mailing"> Mailing</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Impresión"> Impresión</label>
+            <label class="checkbox-item"><input type="checkbox" name="publicacion" value="Otro"> Otro</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 4 -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <span class="section-title">Aprobación</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label for="aprobador">Responsable que aprueba el contenido <span class="req">*</span></label>
+          <input type="text" id="aprobador" name="aprobador" placeholder="Nombre completo del responsable" required>
+        </div>
+        <div class="field">
+          <label for="observaciones">Observaciones adicionales</label>
+          <textarea id="observaciones" name="observaciones" placeholder="Cualquier detalle extra que el equipo de comunicación deba saber." style="min-height: 80px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="btn-submit">Enviar solicitud →</button>
+    </div>
+
+  </form>
+
+  <div class="success-banner" id="successBanner">
+    <div class="check">✓</div>
+    <h3>¡Solicitud enviada correctamente!</h3>
+    <p>El equipo de comunicación se pondrá en contacto en caso de necesitar información adicional.</p>
+  </div>
+
+  <p class="footer-note">
+    Las solicitudes se envían a <strong>ar.news1715@gmail.com</strong><br>
+    Sanatorio Santa Fe · Equipo de Comunicación Institucional
+  </p>
+
+</div>
+
+<script>
+  document.querySelectorAll('.checkbox-item').forEach(item => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', () => {
+      item.classList.toggle('checked', cb.checked);
+    });
+  });
+
+  document.querySelectorAll('.radio-item').forEach(item => {
+    const rb = item.querySelector('input[type="radio"]');
+    rb.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${rb.name}"]`).forEach(r => {
+        r.closest('.radio-item').classList.toggle('selected', r.checked);
+      });
+    });
+  });
+
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const cargo = document.getElementById('cargo').value.trim();
+    const servicio = document.getElementById('servicio').value;
+    const objetivo = document.getElementById('objetivo').value.trim();
+    const fecha_entrega = document.getElementById('fecha_entrega').value;
+    const aprobador = document.getElementById('aprobador').value.trim();
+
+    if (!nombre || !email || !servicio || !objetivo || !fecha_entrega || !aprobador) {
+      alert('Por favor completá todos los campos obligatorios (*).');
+      return;
+    }
+
+    const tiposPieza = [...document.querySelectorAll('input[name="tipo_pieza"]:checked')].map(c => c.value).join(', ') || '(no especificado)';
+    const publicaciones = [...document.querySelectorAll('input[name="publicacion"]:checked')].map(c => c.value).join(', ') || '(no especificado)';
+    const materialDisp = document.querySelector('input[name="material_disponible"]:checked')?.value || '(no especificado)';
+    const textoPieza = document.getElementById('texto_pieza').value.trim() || '(no especificado)';
+    const fechaEvento = document.getElementById('fecha_evento').value || '(no especificado)';
+    const lineaEstetica = document.getElementById('linea_estetica').value.trim() || '(no especificado)';
+    const observaciones = document.getElementById('observaciones').value.trim() || '(no especificado)';
+    const telefono = document.getElementById('telefono').value.trim() || '(no especificado)';
+
+    const subject = encodeURIComponent(`Solicitud de pieza de comunicación – ${servicio} – ${nombre}`);
+
+    const body = encodeURIComponent(
+`SOLICITUD DE PIEZAS DE COMUNICACIÓN
+Sanatorio Santa Fe
+======================================
+
+SECCIÓN 1 — DATOS DEL SOLICITANTE
+Nombre y apellido: ${nombre}
+Servicio / Área: ${servicio}
+Cargo: ${cargo}
+Teléfono / WhatsApp: ${telefono}
+Mail de contacto: ${email}
+
+SECCIÓN 2 — INFORMACIÓN DEL PEDIDO
+Tipo de pieza: ${tiposPieza}
+Objetivo del pedido: ${objetivo}
+Texto de la pieza: ${textoPieza}
+Fecha del evento o publicación: ${fechaEvento}
+Fecha de entrega necesaria: ${fecha_entrega}
+
+SECCIÓN 3 — CONTENIDO VISUAL
+Material disponible: ${materialDisp}
+Línea estética / campaña previa: ${lineaEstetica}
+Canales de publicación: ${publicaciones}
+
+SECCIÓN 4 — APROBACIÓN
+Responsable que aprueba: ${aprobador}
+Observaciones adicionales: ${observaciones}
+
+======================================
+Enviado desde el formulario digital de solicitud de comunicación.`
+    );
+
+    window.location.href = `mailto:ar.news1715@gmail.com?subject=${subject}&body=${body}`;
+
+    document.getElementById('mainForm').style.opacity = '0.4';
+    document.getElementById('mainForm').style.pointerEvents = 'none';
+    document.getElementById('successBanner').classList.add('show');
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
